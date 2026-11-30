@@ -23,6 +23,7 @@ public class KuroMovimento : MonoBehaviour
 
     private Rigidbody2D rb;
     private Collider2D col;
+    private SpriteRenderer sr;
     private ContactPoint2D[] contatos = new ContactPoint2D[16];
 
     private float inputX;
@@ -38,6 +39,7 @@ public class KuroMovimento : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
+        sr = GetComponent<SpriteRenderer>();
         rb.gravityScale = gravidade;
         rb.freezeRotation = true;
 
@@ -65,6 +67,13 @@ public class KuroMovimento : MonoBehaviour
 #endif
 
         inputX = x;
+
+        // Espelha a arte (desenhada virada para a direita) conforme o lado em que anda
+        if (sr != null)
+        {
+            if (x < 0f) sr.flipX = true;
+            else if (x > 0f) sr.flipX = false;
+        }
     }
 
     void FixedUpdate()
