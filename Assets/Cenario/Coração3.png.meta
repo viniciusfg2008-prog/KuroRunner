@@ -204,7 +204,10 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      "Cora\xE7\xE3o3_0": -6775143883554265920
+      "Cora\xE7\xE3o3_1": -5083769253996951585
+      "Cora\xE7\xE3o3_2": 5481196258844567239
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

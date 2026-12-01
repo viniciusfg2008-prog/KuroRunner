@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      CORAL ROXO_0: 3966584013665777114
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      auguaviva_0: 8355890512617912935
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
