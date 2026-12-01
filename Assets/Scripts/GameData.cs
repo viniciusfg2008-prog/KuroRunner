@@ -45,21 +45,38 @@ public static class GameData
     public static void AdicionarMoedas(int n) { Moedas = Moedas + n; Salvar(); }
 
     // ---------- Progresso ----------
-    /// <summary>Maior fase liberada (começa em 1).</summary>
+    const string K_CONCLUIDA = "FaseConcluida_"; // + numero da fase (1 = concluida)
+
+    /// <summary>Maior fase liberada (começa em 1). Nunca diminui.</summary>
     public static int FaseDesbloqueada
     {
-        get { return Mathf.Clamp(PlayerPrefs.GetInt(K_FASE, 1), 1, TotalFases); }
+        get
+        {
+            int maior = Mathf.Max(1, PlayerPrefs.GetInt(K_FASE, 1));
+            // Se alguma fase foi concluida, a seguinte fica liberada para sempre
+            for (int f = 1; f <= TotalFases; f++)
+                if (FaseConcluida(f)) maior = Mathf.Max(maior, f + 1);
+            return Mathf.Clamp(maior, 1, TotalFases);
+        }
     }
+
+    public static bool FaseConcluida(int fase) { return PlayerPrefs.GetInt(K_CONCLUIDA + fase, 0) == 1; }
 
     public static bool FaseLiberada(int fase) { return fase <= FaseDesbloqueada; }
 
+    /// <summary>Registra a fase como concluida e libera a proxima. O progresso nunca e perdido.</summary>
     public static void CompletarFase(int fase)
     {
-        if (fase >= FaseDesbloqueada && fase < TotalFases)
-        {
-            PlayerPrefs.SetInt(K_FASE, fase + 1);
-            Salvar();
-        }
+        if (fase < 1 || fase > TotalFases) return;
+
+        PlayerPrefs.SetInt(K_CONCLUIDA + fase, 1);
+
+        // Libera a proxima fase e garante que a atual (e as anteriores) continuem liberadas
+        int liberada = Mathf.Clamp(fase + 1, 1, TotalFases);
+        if (liberada > PlayerPrefs.GetInt(K_FASE, 1))
+            PlayerPrefs.SetInt(K_FASE, liberada);
+
+        Salvar();
     }
 
     // ---------- Skins ----------

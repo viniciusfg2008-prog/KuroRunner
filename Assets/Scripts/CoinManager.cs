@@ -55,6 +55,9 @@ public class CoinManager : MonoBehaviour
 
     void Notify() => OnCoinsChanged?.Invoke(LevelCoins, TotalCoins);
 
+    /// <summary>Reenvia o estado atual aos HUDs (ex.: depois de gastar estrelas na loja).</summary>
+    public void Refresh() => Notify();
+
     void OnApplicationPause(bool paused) { if (paused) GameData.Salvar(); }
     void OnApplicationQuit() => GameData.Salvar();
 }

@@ -22842,6 +22842,37 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &55776878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 55776879}
+  m_Layer: 0
+  m_Name: LesmaFantasma_PontoB
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &55776879
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55776878}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 10.115, y: 0.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &61657095
 GameObject:
   m_ObjectHideFlags: 0
@@ -25717,6 +25748,80 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &753042059
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 753042061}
+  - component: {fileID: 753042060}
+  m_Layer: 0
+  m_Name: PauseMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &753042060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753042059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 790bdec0507a19f44bff8c160d9988e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  menuSceneName: Menu
+  pauseButton: {fileID: 662146794}
+  pauseAudio: 1
+  useBackKey: 1
+  autoPauseWhenAppLoseFocus: 1
+  font: {fileID: 0}
+  panelSprite: {fileID: 0}
+  buttonSprite: {fileID: 0}
+  skinSprite: {fileID: 0}
+  dimColor: {r: 0, g: 0, b: 0, a: 0.65}
+  panelColor: {r: 0.1, g: 0.11, b: 0.16, a: 0.97}
+  continueColor: {r: 0.2, g: 0.65, b: 0.35, a: 1}
+  shopColor: {r: 0.95, g: 0.65, b: 0.15, a: 1}
+  settingsColor: {r: 0.3, g: 0.5, b: 0.8, a: 1}
+  menuColor: {r: 0.75, g: 0.25, b: 0.25, a: 1}
+  backColor: {r: 0.2, g: 0.55, b: 0.85, a: 1}
+  selectedColor: {r: 0.25, g: 0.75, b: 0.5, a: 1}
+  unselectedColor: {r: 0.35, g: 0.37, b: 0.45, a: 1}
+  onPause:
+    m_PersistentCalls:
+      m_Calls: []
+  onResume:
+    m_PersistentCalls:
+      m_Calls: []
+  onBeforeLeaveToMenu:
+    m_PersistentCalls:
+      m_Calls: []
+  onShopClosed:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &753042061
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753042059}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &767573636
 GameObject:
   m_ObjectHideFlags: 0
@@ -26569,7 +26674,7 @@ Transform:
   m_GameObject: {fileID: 1052132163}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.03, y: 0, z: 0}
   m_LocalScale: {x: 0.37878788, y: 0.37878788, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -27086,7 +27191,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -6026839174847296372, guid: d312883503e628a439ca0b8ee6ea7340, type: 3}
+  m_Sprite: {fileID: 5318615594448180684, guid: f94d425cce24ff34e933cd7e230624a0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -27107,7 +27212,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.087, y: 0.0922, z: 0}
-  m_LocalScale: {x: 8.045642, y: 6.359942, z: 1}
+  m_LocalScale: {x: 7.970991, y: 6.359942, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -27535,6 +27640,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1326777482
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1326777483}
+  m_Layer: 0
+  m_Name: LesmaFantasma_PontoA
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1326777483
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326777482}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 10.115, y: -2.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1348320225
 GameObject:
   m_ObjectHideFlags: 0
@@ -29575,6 +29711,71 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &8441098646683121169
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 378676301672224315, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: pontoA
+      value: 
+      objectReference: {fileID: 1326777483}
+    - target: {fileID: 378676301672224315, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: pontoB
+      value: 
+      objectReference: {fileID: 55776879}
+    - target: {fileID: 5385317214550047041, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 10.115
+      objectReference: {fileID: 0}
+    - target: {fileID: 5385317214550047041, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5385317214550047041, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5385317214550047041, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 5385317214550047041, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5385317214550047041, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5385317214550047041, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 5385317214550047041, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5385317214550047041, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5385317214550047041, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6578034091927015175, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
+      propertyPath: m_Name
+      value: LesmaFantasma
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 632ba4b97a7758544a0d4ff989b8d58b, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -29602,3 +29803,7 @@ SceneRoots:
   - {fileID: 1046631176}
   - {fileID: 1698295227}
   - {fileID: 1229722689}
+  - {fileID: 753042061}
+  - {fileID: 8441098646683121169}
+  - {fileID: 1326777483}
+  - {fileID: 55776879}
