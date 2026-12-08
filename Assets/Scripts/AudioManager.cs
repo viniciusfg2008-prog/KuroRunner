@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Criado automaticamente ao iniciar o jogo (não precisa estar na cena).
@@ -9,6 +10,8 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
     AudioSource musica, sfx;
+    AudioClip clipMenu, clipJogo, clipReserva;
+    const string CenaMenu = "Menu";
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Criar()
@@ -17,7 +20,7 @@ public class AudioManager : MonoBehaviour
         new GameObject("AudioManager").AddComponent<AudioManager>();
     }
 
-    void Awake()
+void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
@@ -29,10 +32,38 @@ public class AudioManager : MonoBehaviour
         sfx = gameObject.AddComponent<AudioSource>();
         sfx.playOnAwake = false;
 
-        var clip = Resources.Load<AudioClip>("Musica");
-        if (clip != null) { musica.clip = clip; musica.Play(); }
+        // Em Assets/Resources: MusicaMenu (cena Menu) e MusicaJogo (fases). "Musica" é reserva.
+        clipMenu = Resources.Load<AudioClip>("MusicaMenu");
+        clipJogo = Resources.Load<AudioClip>("MusicaJogo");
+        clipReserva = Resources.Load<AudioClip>("Musica");
+
         AplicarVolumes();
+        SceneManager.sceneLoaded += AoCarregarCena;
     }
+
+void OnDestroy()
+    {
+        if (Instance == this) SceneManager.sceneLoaded -= AoCarregarCena;
+    }
+
+    void AoCarregarCena(Scene cena, LoadSceneMode modo)
+    {
+        TocarMusicaDaCena(cena.name);
+    }
+
+    void TocarMusicaDaCena(string nomeCena)
+    {
+        AudioClip clip = nomeCena == CenaMenu ? clipMenu : clipJogo;
+        if (clip == null) clip = clipReserva;
+        if (clip == null) { musica.Stop(); return; }
+
+        // Mesma música já tocando (ex.: Fase1 -> Fase2): não reinicia.
+        if (musica.clip == clip && musica.isPlaying) return;
+
+        musica.clip = clip;
+        musica.Play();
+    }
+
 
     public void AplicarVolumes()
     {

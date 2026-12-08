@@ -1,2 +1,12 @@
 fileFormatVersion: 2
 guid: e21917072783d9f418841b0bb30a0e1b
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - somPerderCoracao: {fileID: 8300000, guid: e0c8a5c227d9e7e40991666ff063e7aa, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

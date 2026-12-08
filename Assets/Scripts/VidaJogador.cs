@@ -14,7 +14,12 @@ public class VidaJogador : MonoBehaviour
     [Min(1)] public int coracoesMax = 3;
     public float tempoInvulneravel = 1.2f;   // tempo sem levar dano depois de ser atingido
 
-    [Header("Game Over (opcional - se vazio, e criado sozinho)")]
+    [Header("Som")]
+    public AudioClip somPerderCoracao;       // toca toda vez que um coracao e perdido
+    [Range(0f, 1f)] public float volumeSomDano = 1f;
+
+    
+[Header("Game Over (opcional - se vazio, e criado sozinho)")]
     public GameOverUI telaGameOver;
 
     public int CoracoesMax { get { return coracoesMax; } }
@@ -56,17 +61,29 @@ public class VidaJogador : MonoBehaviour
     }
 
     /// <summary>Tira vida. "coracoes" = 1 tira um coracao inteiro. Retorna true se o dano foi aplicado.</summary>
-    public bool ReceberDano(float coracoes = 1f)
+public bool ReceberDano(float coracoes = 1f)
     {
         if (Morto || Time.time < invulAte) return false;
+
+        int coracoesAntes = Mathf.CeilToInt(MeiosAtuais / (float)MeiosPorCoracao);
 
         int meios = Mathf.Max(1, Mathf.RoundToInt(coracoes * MeiosPorCoracao));
         MeiosAtuais = Mathf.Max(0, MeiosAtuais - meios);
         invulAte = Time.time + tempoInvulneravel;
 
+        int coracoesDepois = Mathf.CeilToInt(MeiosAtuais / (float)MeiosPorCoracao);
+        if (coracoesDepois < coracoesAntes) TocarSomPerderCoracao();
+
         if (AoMudarVida != null) AoMudarVida(MeiosAtuais, MeiosMax);
         if (MeiosAtuais <= 0) Morrer();
         return true;
+    }
+
+    void TocarSomPerderCoracao()
+    {
+        if (somPerderCoracao == null) return;
+        Vector3 pos = Camera.main != null ? Camera.main.transform.position : transform.position;
+        AudioSource.PlayClipAtPoint(somPerderCoracao, pos, volumeSomDano);
     }
 
     public void Curar(float coracoes = 1f)
