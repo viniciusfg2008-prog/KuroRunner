@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      "Baiacuz\xE3o_0": 6263511110711782066
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

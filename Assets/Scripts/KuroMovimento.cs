@@ -66,6 +66,10 @@ public class KuroMovimento : MonoBehaviour
             pulouPressionado = true;
 #endif
 
+        // Controles na tela (joystick/setas + botao PULAR)
+        if (Mathf.Abs(ControlesMobile.EixoX) > 0.01f) x = ControlesMobile.EixoX;
+        if (ControlesMobile.ConsumirPulo()) pulouPressionado = true;
+
         inputX = x;
 
         // Espelha a arte (desenhada virada para a direita) conforme o lado em que anda

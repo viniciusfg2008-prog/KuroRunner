@@ -156,7 +156,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Caranguejo_0: -7431990752826239551
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
